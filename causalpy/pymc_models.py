@@ -3029,15 +3029,12 @@ class StateSpaceTimeSeries(PyMCModel):
     ...     },
     ...     vs_prior_type="spike_and_slab",
     ... )
-    >>> import io
-    >>> from contextlib import redirect_stdout
-    >>> with redirect_stdout(io.StringIO()):  # silence the model-build table
-    ...     result = cp.InterruptedTimeSeries(
-    ...         data=df,
-    ...         treatment_time=dates[45],
-    ...         formula="y ~ 0 + x1 + x2 + x3",
-    ...         model=model,
-    ...     ).fit()
+    >>> result = cp.InterruptedTimeSeries(
+    ...     data=df,
+    ...     treatment_time=dates[45],
+    ...     formula="y ~ 0 + x1 + x2 + x3",
+    ...     model=model,
+    ... ).fit()
     >>> inclusion = result.model.get_inclusion_probabilities()
     >>> inclusion.index.tolist()
     ['x1', 'x2', 'x3']
